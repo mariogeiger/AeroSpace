@@ -1,0 +1,48 @@
+= aerospace-set-floating-frame(1)
+include::util/man-attributes.adoc[]
+:manname: aerospace-set-floating-frame
+// tag::purpose[]
+:manpurpose: Set the position and size of the focused floating window
+// end::purpose[]
+
+// =========================================================== Synopsis
+== Synopsis
+[verse]
+// tag::synopsis[]
+aerospace set-floating-frame [-h|--help] [--window-id <window-id>] <x> <y> <width> <height>
+
+// end::synopsis[]
+
+// =========================================================== Description
+== Description
+
+// tag::body[]
+{manpurpose}
+
+The frame is measured in the work area of the window's workspace:
+the visible rect of its monitor within the outer gaps, the same rect that tiling windows share and that `fullscreen` fills.
+`<x>` and `<y>` place the top-left corner of the window relative to the top-left corner of the work area.
+
+Each of `<x>`, `<y>`, `<width>` and `<height>` is either
+
+* a number of points, like `800`
+* or a percentage of the work area's width (for `<x>` and `<width>`) or height (for `<y>` and `<height>`), like `60%`
+
+`<width>` and `<height>` must be positive.
+The command fails for windows that are not floating.
+
+For example, `set-floating-frame 20% 20% 60% 60%` centers the window at three fifths of the work area in each dimension,
+and `set-floating-frame 0 0 50% 100%` puts it on the left half.
+
+// =========================================================== Options
+include::./util/conditional-options-header.adoc[]
+
+-h, --help:: Print help
+
+--window-id <window-id>::
+include::./util/window-id-flag-desc.adoc[]
+
+// end::body[]
+
+// =========================================================== Footer
+include::util/man-footer.adoc[]

@@ -245,6 +245,13 @@ include::aerospace-run-callback.adoc[tags=synopsis]
 include::aerospace-run-callback.adoc[tags=purpose]
 include::aerospace-run-callback.adoc[tags=body]
 
+== set-floating-frame
+----
+include::aerospace-set-floating-frame.adoc[tags=synopsis]
+----
+include::aerospace-set-floating-frame.adoc[tags=purpose]
+include::aerospace-set-floating-frame.adoc[tags=body]
+
 == split
 ----
 include::aerospace-split.adoc[tags=synopsis]
