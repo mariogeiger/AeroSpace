@@ -40,7 +40,7 @@ func runHeavyCompleteRefreshSession(
 
             await refreshModel_nonCancellable()
             try await refresh()
-            gcMonitors()
+            rearrangeMonitors()
 
             updateTrayText()
             SecureInputPanel.shared.refresh()

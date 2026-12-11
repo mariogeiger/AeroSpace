@@ -23,7 +23,12 @@ final class Monitor: TreeNode, NonLeafTreeNodeObject {
     @MainActor static var all: [Monitor] { Array(pointToMonitor.values) }
 }
 
-@MainActor private func rearrangeMonitors() {
+/// Matches the monitors to the screens, and copies into each monitor the frame, visible frame and name of its screen.
+/// Every refresh session calls it: a screen can change in place, at the same corner and with the same number of
+/// screens (the built-in display taking the origin of an unplugged main monitor, a new resolution, the Dock or the menu
+/// bar showing or hiding), and a monitor that keeps a stale copy lays its workspace out on a screen that is gone.
+/// With the screens unchanged, it only copies them again.
+@MainActor func rearrangeMonitors() {
     var newMonitorPoints = globalUnsortedMonitorInfos.grouped(by: { $0.rect.topLeftCorner }).mapValues { $0.singleOrNil().orDie() }
 
     var oldPointToMonitor = pointToMonitor
@@ -109,11 +114,5 @@ extension MonitorInfo {
 
     @MainActor func bindWorkspace(_ workspace: Workspace) -> Bool {
         return toMonitorOrRearrangeMonitors().getWorkspacesContainerOrCreate().bindWorkspace(workspace)
-    }
-}
-
-@MainActor func gcMonitors() {
-    if pointToMonitor.count != globalUnsortedMonitorInfos.count {
-        rearrangeMonitors()
     }
 }
